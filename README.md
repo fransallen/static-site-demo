@@ -1,7 +1,7 @@
 # Static Site Demo
 
 An Astro static site built to exercise static hosting with a large number of files.
-It has 3,000 generated Markdown posts and 60 paginated index pages.
+It has 10,000 generated Markdown posts and 200 paginated index pages.
 
 ## Use it
 
@@ -29,8 +29,8 @@ uses a Markdown content collection and renders one HTML file per post.
 
 `bun run build` writes `dist/`. The file layout is:
 
-- `/` and `/page/2` through `/page/60` for the post index
-- `/posts/post-0001` through `/posts/post-3000` for individual posts
+- `/` and `/page/2` through `/page/200` for the post index
+- `/posts/post-0001` through `/posts/post-10000` for individual posts
 
 The example.com site in `astro.config.mjs` is a placeholder. Change it if you
 deploy this somewhere real.

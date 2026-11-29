@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
-const POST_COUNT = 3000;
+const POST_COUNT = 10000;
 const PAGE_SIZE = 50;
 const contentDir = fileURLToPath(new URL("../src/content/posts/", import.meta.url));
 
