@@ -31,7 +31,6 @@ uses a Markdown content collection and renders one HTML file per post.
 
 - `/` and `/page/2` through `/page/60` for the post index
 - `/posts/post-0001` through `/posts/post-3000` for individual posts
-- `/404.html` from Astro's default error page
 
 The example.com site in `astro.config.mjs` is a placeholder. Change it if you
 deploy this somewhere real.
