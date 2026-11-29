@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { pageHref } from "../lib/posts";
+
+interface Props {
+  posts: CollectionEntry<"posts">[];
+  page: number;
+  totalPages: number;
+}
+
+const { posts, page, totalPages } = Astro.props;
+---
+
+<nav class="pager" aria-label="Pagination">
+  {page > 1 ? <a href={pageHref(page - 1)}>Previous page</a> : <span></span>}
+  <span>Page {page} of {totalPages}</span>
+  {page < totalPages ? <a href={pageHref(page + 1)}>Next page</a> : <span></span>}
+</nav>
+
+<ul class="posts">
+  {
+    posts.map((post) => (
+      <li>
+        <a href={`/posts/${post.id}`}>{post.data.title}</a>
+        <span>{post.data.category} · {post.data.published.toISOString().slice(0, 10)}</span>
+      </li>
+    ))
+  }
+</ul>

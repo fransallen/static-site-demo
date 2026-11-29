@@ -1,0 +1,14 @@
+---
+import PostList from "../components/PostList.astro";
+import Base from "../layouts/Base.astro";
+import { PAGE_SIZE, sortedPosts } from "../lib/posts";
+
+const posts = await sortedPosts();
+const totalPages = Math.ceil(posts.length / PAGE_SIZE);
+---
+
+<Base title="Home">
+  <h1>Static Site Demo</h1>
+  <p>{posts.length.toLocaleString()} dummy posts across {totalPages} index pages.</p>
+  <PostList posts={posts.slice(0, PAGE_SIZE)} page={1} totalPages={totalPages} />
+</Base>

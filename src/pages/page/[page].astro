@@ -1,0 +1,29 @@
+---
+import PostList from "../../components/PostList.astro";
+import Base from "../../layouts/Base.astro";
+import { PAGE_SIZE, sortedPosts } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  const posts = await sortedPosts();
+  const totalPages = Math.ceil(posts.length / PAGE_SIZE);
+
+  return Array.from({ length: totalPages - 1 }, (_, offset) => {
+    const page = offset + 2;
+    return {
+      params: { page: String(page) },
+      props: {
+        posts: posts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE),
+        page,
+        totalPages,
+      },
+    };
+  });
+}
+
+const { posts, page, totalPages } = Astro.props;
+---
+
+<Base title={`Posts · page ${page}`}>
+  <h1>Posts · page {page}</h1>
+  <PostList posts={posts} page={page} totalPages={totalPages} />
+</Base>
